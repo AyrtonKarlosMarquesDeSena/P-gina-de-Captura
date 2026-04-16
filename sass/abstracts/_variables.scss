@@ -1,0 +1,45 @@
+// -----------------------------------------------------------------------------
+// This file contains all application-wide Sass variables.
+// -----------------------------------------------------------------------------
+
+$cor-preta: #1a1b1f;
+$cor-cinza-claro: #f1f1f1;
+$gray-color: #808080;
+$cor-azul-escuro: #1c415c;
+$cor-amarela: #eebe2a;
+$cor-azul-claro: #e1e1e1;
+
+@mixin flex(
+  $direction: row,
+  $wrap: nowrap,
+  $align: stretch,
+  $justify: start,
+  $gap: 0
+) {
+  display: flex;
+  flex-direction: $direction;
+  flex-wrap: $wrap;
+  align-items: $align;
+  justify-content: $justify;
+  gap: $gap;
+}
+
+@mixin respond($tamanho) {
+  @if $tamanho == big {
+    @media (max-width: 60.625rem) {
+      @content;
+    }
+  } @else if $tamanho == medium {
+    @media (max-width: 54.125rem) {
+      @content;
+    }
+  } @else if $tamanho == small {
+    @media (max-width: 48.125rem) {
+      @content;
+    }
+  } @else if $tamanho == tiny {
+    @media (max-width: 30rem) {
+      @content;
+    }
+  }
+}

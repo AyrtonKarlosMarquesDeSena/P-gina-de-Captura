@@ -1,0 +1,229 @@
+@use "../abstracts/variables";
+
+// -----------------------------------------------------------------------------
+// This file contains styles that are specific to the home page.
+// -----------------------------------------------------------------------------
+.secao-hero {
+  background-image: url(https://assets-global.website-files.com/61b9e0dd381626819c8d4f83/6495797b607323070bcf5e17_pgc-python-bg1-mobile.webp);
+  background-size: cover;
+  background-position: 50%;
+  background-repeat: no-repeat;
+  padding-bottom: 0;
+}
+
+.container-hero {
+  position: relative;
+  align-items: end;
+  width: 100%;
+
+  @include variables.respond(small){
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    gap: 3.1rem;
+  }
+}
+
+.img-hero {
+  position: absolute;
+  display: flex;
+  transform: translate(10%);
+  width: 70%;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+
+  @include variables.respond(small){
+    position: relative;
+    transform: none;
+    width: 100%;
+    max-width: 53rem;
+  }
+}
+
+// disclaimer
+.secao--disclaimer {
+  background-color: variables.$cor-cinza-claro;
+  padding: 3.12rem 2rem;
+  box-shadow: 0 0.5rem 1.5rem -0.2rem rgba(black, 0.15);
+}
+
+.disclaimer__paragrafo {
+  font-size: 1.33rem;
+
+  @include variables.respond(small) {
+    font-size: 2rem;
+  }
+}
+
+// passo
+
+.cabelhaco__titulos {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: start;
+  gap: 1.6rem;
+}
+
+.titulo {
+  font-size: 4.78rem;
+  font-weight: 400;
+  line-height: 1;
+  &--azul {
+    color: variables.$cor-azul-escuro;
+    font-weight: 700;
+  }
+
+  @include variables.respond(small) {
+    font-size: 3.98rem;
+  }
+  @include variables.respond(tiny) {
+    font-size: 3.40rem;
+  }
+}
+
+.passo {
+  display: flex;
+  flex-flow: column;
+  align-items: start;
+  justify-content: start;
+  gap: 3rem;
+
+  &__img--seta img {
+    width: 4.1rem;
+
+    @include variables.respond(tiny) {
+     width: 3rem;
+  }
+  }
+}
+
+// aprender
+
+.container--aprender {
+  display: flex;
+  flex-flow: column;
+  gap: 6rem;
+  align-items: start;
+}
+
+.grid {
+  display: grid;
+
+  &--apreder {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 3rem;
+    column-gap: 3rem;
+
+    @include variables.respond(small) {
+    gap: 2rem;
+  }
+
+  @include variables.respond(tiny) {
+    gap: 1rem;
+  }
+  }
+}
+
+.aprender-img {
+  border-radius: 2rem;
+  transition: transform ease-in-out 0.3s;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+.titulo--aprender {
+  width: 90%;
+}
+
+// .link--aprender{
+//     overflow: hidden;
+//     border-radius: 2rem;
+
+// }
+
+// quem
+
+.secao--quem {
+  background-image: url(https://assets-global.website-files.com/61b9e0dd381626819c8d4f83/62cefb1ecf7f4662905b5b1e_%5BBACKGROUND%5D%20-%20BANNER%2005%20-%20desktop.webp);
+  padding-bottom: 0;  
+  background-position-x: 50%;
+  background-position-y: 100%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  padding-top: 21rem;
+  margin-top: -10rem;
+
+  @include variables.respond(small){
+     margin-top: -28rem;
+    padding-top: 36rem;
+  }
+}
+
+.quem {
+    @include variables.flex($gap: 3.12rem,$direction:column);
+  color: #fff;
+  max-width: 50%;
+  width: 100%;
+  margin-bottom: 6.1rem;
+
+  @include variables.respond(small){
+    margin-bottom: 0;
+    max-width: 53rem;
+  }
+
+  &__cabelhaco {
+    
+    border-left: solid 5px variables.$cor-amarela;
+    padding-left: 2rem;
+  }
+
+  &__p{
+    @include variables.flex($gap: 1.6rem,$direction:column);
+
+
+  }
+
+  & span {
+    color:  variables.$cor-amarela;
+    font-weight: 600;
+  }
+}
+
+.container--quem{
+    position: relative;
+    width: 100%;
+
+    @include variables.respond(small) {
+    flex-flow: column;
+    align-items: center;
+   
+    gap: 3rem;
+    
+  }
+    
+}
+
+.img-lira-logo{
+    position: absolute;
+    width: 45rem;
+    bottom: 0;
+    right: 0;
+
+    @include variables.respond(small){
+    position: relative;
+    
+    width: 40rem;
+
+
+  }
+
+  @include variables.respond(tiny){
+    position: relative;
+    transform: none;
+    width: 100%;
+    max-width: 50rem;
+  }
+}

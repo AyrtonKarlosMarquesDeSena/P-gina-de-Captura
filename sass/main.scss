@@ -1,0 +1,26 @@
+@charset "UTF-8";
+
+@use 'abstracts/variables';
+
+// 2. Base stuff
+@use 'base/base';
+@use 'base/fonts';
+@use 'base/helpers';
+@use 'base/typography';
+
+// 3. Layout-related sections
+@use 'layout/footer';
+@use 'layout/secao';
+
+
+// 4. Components
+@use 'components/button';
+@use 'components/caixa';
+@use 'components/passo';
+@use 'components/rodape';
+@use 'components/popup';
+
+// 5. Pages
+@use 'pages/home';
+
+

@@ -1,0 +1,72 @@
+@use "../abstracts/variables";
+
+
+.passos {
+  display: flex;
+  gap: 2rem;
+
+  &__todos-passos {
+    display: flex;
+    flex-flow: column;
+    gap: 3.12rem;
+    width: 33%;
+
+    @include variables.respond(small) {
+    width: 50%;
+    
+    
+  }
+  }
+
+  &__passo {
+    display: flex;
+    flex-flow: column;
+    align-items: stretch;
+    justify-content: start;
+    gap: 1.6rem;
+
+    @include variables.respond(small) {
+    height: 50%;
+    
+  }
+
+    
+  }
+
+  &__titulo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: variables.$cor-azul-escuro;
+
+    
+  }
+
+  &__h3 {
+    font-size: 2.76rem;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+
+  &__caixa-icone {
+    background-color: variables.$cor-azul-escuro;
+    width: 4.3rem;
+    height: 4.3rem;
+    padding: 0.82rem;
+    border-radius: 0.8rem;
+    & img {
+      width: 2.5rem;
+    }
+  }
+
+  &__img--pessoa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 33%;
+
+    @include variables.respond(small) {
+    display: none;
+  }
+  }
+}

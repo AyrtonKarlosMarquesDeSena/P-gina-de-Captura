@@ -1,0 +1,587 @@
+/**
+ * Set up a decent box model on the root element
+ */
+html {
+  box-sizing: border-box;
+}
+
+/**
+ * Make all elements from the DOM inherit from the parent box-sizing
+ * Since `*` has a specificity of 0, it does not override the `html` value
+ * making all elements inheriting from the root box-sizing value
+ * See: https://css-tricks.com/inheriting-box-sizing-probably-slightly-better-best-practice/
+ */
+*,
+*::before,
+*::after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+}
+@media (max-width: 60.625rem) {
+  html {
+    font-size: 56.25%;
+  }
+}
+@media (max-width: 54.125rem) {
+  html {
+    font-size: 50%;
+  }
+}
+
+img {
+  width: 100%;
+  max-width: 100%;
+  display: block;
+}
+
+/**
+ * Basic styles for links
+ */
+/**
+ * Basic typography style for copy text
+ */
+body {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.6rem;
+  color: #1a1b1f;
+  line-height: 1.4;
+}
+
+b {
+  font-weight: 600;
+}
+
+.subtitulo {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.subtitulo span {
+  color: #eebe2a;
+}
+
+.secao {
+  display: flex;
+  flex-flow: column;
+  padding: 6.1rem 2rem;
+}
+
+.container {
+  display: flex;
+  max-width: 100rem;
+  margin: auto;
+}
+
+.botao {
+  border-radius: 5rem;
+  padding: 1rem 2.5rem;
+  cursor: pointer;
+  border: solid 2px #000;
+  border-right-width: 4px;
+  border-bottom-width: 4px;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 1.92rem;
+}
+@media (max-width: 30rem) {
+  .botao {
+    font-size: 1.8rem;
+  }
+}
+.botao:hover {
+  border-width: 3px;
+}
+.botao--amarelo {
+  background-color: #eebe2a;
+  border-color: rgb(93.997826087, 72.8152173913, 7.502173913);
+}
+.botao--centralizado {
+  align-self: center;
+}
+
+.caixa {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-flow: column;
+  align-items: center;
+  padding: 3.12rem 2.5rem;
+  gap: 2rem;
+  max-width: 50%;
+  background-color: #f1f1f1;
+  box-shadow: inset 0 0 1.2rem 0.2rem rgba(0, 0, 0, 0.3);
+  border-radius: 2.5rem;
+  margin-bottom: 6.1rem;
+}
+@media (max-width: 48.125rem) {
+  .caixa {
+    max-width: 53rem;
+    margin-bottom: 0;
+  }
+}
+.caixa__titulos {
+  display: flex;
+  flex-flow: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+.caixa__h1 {
+  font-size: 4.88rem;
+  line-height: 1;
+  text-align: center;
+  color: #1c415c;
+}
+.caixa__logo {
+  top: 0;
+  right: 0;
+  transform: translate(30%, -30%);
+  background-color: #f1f1f1;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 50%;
+  padding: 1.1rem;
+  box-shadow: inset 0 0 0.8rem rgba(0, 0, 0, 0.3);
+}
+.caixa__subtitulo {
+  font-size: 2.76rem;
+  font-weight: 700;
+  text-align: center;
+}
+.caixa__subtitulo--cinza {
+  color: rgb(102.5, 102.5, 102.5);
+}
+.caixa__lista {
+  list-style: none;
+  font-size: 1.92rem;
+  line-height: 1.2;
+  display: flex;
+  flex-flow: column;
+  gap: 0.88rem;
+}
+.caixa__item {
+  display: flex;
+  align-items: start;
+  gap: 0.82rem;
+}
+.caixa__icone {
+  width: 1.8rem;
+  margin-top: 0.21rem;
+}
+
+.passos {
+  display: flex;
+  gap: 2rem;
+}
+.passos__todos-passos {
+  display: flex;
+  flex-flow: column;
+  gap: 3.12rem;
+  width: 33%;
+}
+@media (max-width: 48.125rem) {
+  .passos__todos-passos {
+    width: 50%;
+  }
+}
+.passos__passo {
+  display: flex;
+  flex-flow: column;
+  align-items: stretch;
+  justify-content: start;
+  gap: 1.6rem;
+}
+@media (max-width: 48.125rem) {
+  .passos__passo {
+    height: 50%;
+  }
+}
+.passos__titulo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: #1c415c;
+}
+.passos__h3 {
+  font-size: 2.76rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
+.passos__caixa-icone {
+  background-color: #1c415c;
+  width: 4.3rem;
+  height: 4.3rem;
+  padding: 0.82rem;
+  border-radius: 0.8rem;
+}
+.passos__caixa-icone img {
+  width: 2.5rem;
+}
+.passos__img--pessoa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 33%;
+}
+@media (max-width: 48.125rem) {
+  .passos__img--pessoa {
+    display: none;
+  }
+}
+
+.rodape {
+  padding: 4.88rem 2rem;
+}
+.rodape__logo {
+  width: 3.7rem;
+  height: 3.7rem;
+}
+
+.container--rodape {
+  justify-content: end;
+  align-items: center;
+  gap: 0.8rem;
+}
+.container--rodape a {
+  text-decoration: none;
+  color: inherit;
+}
+@media (max-width: 48.125rem) {
+  .container--rodape {
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+.popup-aberto .popup {
+  display: flex;
+}
+
+.popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  z-index: 9;
+  left: 0;
+  right: 0;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.903);
+  backdrop-filter: blur(2.5px);
+}
+.popup__input {
+  border-radius: 5rem;
+  border: solid 2px #000;
+  padding: 0.82rem 1.28em;
+  font-size: inherit;
+}
+.popup__input--amarelo {
+  border-color: #eebe2a;
+}
+.popup__input:focus {
+  box-shadow: 0 0 0.8rem 0.2rem rgba(238, 190, 42, 0.5);
+}
+.popup__input:focus-visible {
+  outline: none;
+}
+.popup__inputs {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: start;
+  gap: 1.02rem;
+}
+.popup__fechar {
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  right: 0rem;
+  top: 0rem;
+  transform: translate(25%, -25%);
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background-color: #eebe2a;
+  border: 3px solid #765b09;
+  font-weight: 700;
+  font-size: 1.92rem;
+  transition: color ease-in-out 0.3s;
+  line-height: 1;
+}
+.popup__fechar:hover {
+  transform: scale(1.05) translate(25%, -25%);
+  color: #fff;
+  border-width: 1.9px;
+}
+.popup__container {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: start;
+  gap: 2.5rem;
+  position: relative;
+  width: 50rem;
+  background-color: #fff;
+  border-radius: 2rem;
+  padding: 3.12rem 3.9rem;
+  box-shadow: inset 0 0 0.8rem 0.2rem rgba(0, 0, 0, 0.15);
+}
+.popup__container .botao {
+  align-self: center;
+}
+.popup__container .titulo {
+  font-size: 2.76rem;
+  line-height: 1.2;
+  font-weight: 700;
+  text-align: center;
+}
+.popup__container .titulo .realce {
+  background-color: #d6e4ff;
+  border-radius: 2rem;
+  padding: 0 1.02rem;
+}
+.popup__container__textos {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: start;
+  gap: 1.6rem;
+}
+
+.secao-hero {
+  background-image: url(https://assets-global.website-files.com/61b9e0dd381626819c8d4f83/6495797b607323070bcf5e17_pgc-python-bg1-mobile.webp);
+  background-size: cover;
+  background-position: 50%;
+  background-repeat: no-repeat;
+  padding-bottom: 0;
+}
+
+.container-hero {
+  position: relative;
+  align-items: end;
+  width: 100%;
+}
+@media (max-width: 48.125rem) {
+  .container-hero {
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    gap: 3.1rem;
+  }
+}
+
+.img-hero {
+  position: absolute;
+  display: flex;
+  transform: translate(10%);
+  width: 70%;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+}
+@media (max-width: 48.125rem) {
+  .img-hero {
+    position: relative;
+    transform: none;
+    width: 100%;
+    max-width: 53rem;
+  }
+}
+
+.secao--disclaimer {
+  background-color: #f1f1f1;
+  padding: 3.12rem 2rem;
+  box-shadow: 0 0.5rem 1.5rem -0.2rem rgba(0, 0, 0, 0.15);
+}
+
+.disclaimer__paragrafo {
+  font-size: 1.33rem;
+}
+@media (max-width: 48.125rem) {
+  .disclaimer__paragrafo {
+    font-size: 2rem;
+  }
+}
+
+.cabelhaco__titulos {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: start;
+  gap: 1.6rem;
+}
+
+.titulo {
+  font-size: 4.78rem;
+  font-weight: 400;
+  line-height: 1;
+}
+.titulo--azul {
+  color: #1c415c;
+  font-weight: 700;
+}
+@media (max-width: 48.125rem) {
+  .titulo {
+    font-size: 3.98rem;
+  }
+}
+@media (max-width: 30rem) {
+  .titulo {
+    font-size: 3.4rem;
+  }
+}
+
+.passo {
+  display: flex;
+  flex-flow: column;
+  align-items: start;
+  justify-content: start;
+  gap: 3rem;
+}
+.passo__img--seta img {
+  width: 4.1rem;
+}
+@media (max-width: 30rem) {
+  .passo__img--seta img {
+    width: 3rem;
+  }
+}
+
+.container--aprender {
+  display: flex;
+  flex-flow: column;
+  gap: 6rem;
+  align-items: start;
+}
+
+.grid {
+  display: grid;
+}
+.grid--apreder {
+  grid-template-columns: repeat(2, 1fr);
+  row-gap: 3rem;
+  column-gap: 3rem;
+}
+@media (max-width: 48.125rem) {
+  .grid--apreder {
+    gap: 2rem;
+  }
+}
+@media (max-width: 30rem) {
+  .grid--apreder {
+    gap: 1rem;
+  }
+}
+
+.aprender-img {
+  border-radius: 2rem;
+  transition: transform ease-in-out 0.3s;
+}
+.aprender-img:hover {
+  transform: scale(1.05);
+}
+
+.titulo--aprender {
+  width: 90%;
+}
+
+.secao--quem {
+  background-image: url(https://assets-global.website-files.com/61b9e0dd381626819c8d4f83/62cefb1ecf7f4662905b5b1e_%5BBACKGROUND%5D%20-%20BANNER%2005%20-%20desktop.webp);
+  padding-bottom: 0;
+  background-position-x: 50%;
+  background-position-y: 100%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  padding-top: 21rem;
+  margin-top: -10rem;
+}
+@media (max-width: 48.125rem) {
+  .secao--quem {
+    margin-top: -28rem;
+    padding-top: 36rem;
+  }
+}
+
+.quem {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: start;
+  gap: 3.12rem;
+  color: #fff;
+  max-width: 50%;
+  width: 100%;
+  margin-bottom: 6.1rem;
+}
+@media (max-width: 48.125rem) {
+  .quem {
+    margin-bottom: 0;
+    max-width: 53rem;
+  }
+}
+.quem__cabelhaco {
+  border-left: solid 5px #eebe2a;
+  padding-left: 2rem;
+}
+.quem__p {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: start;
+  gap: 1.6rem;
+}
+.quem span {
+  color: #eebe2a;
+  font-weight: 600;
+}
+
+.container--quem {
+  position: relative;
+  width: 100%;
+}
+@media (max-width: 48.125rem) {
+  .container--quem {
+    flex-flow: column;
+    align-items: center;
+    gap: 3rem;
+  }
+}
+
+.img-lira-logo {
+  position: absolute;
+  width: 45rem;
+  bottom: 0;
+  right: 0;
+}
+@media (max-width: 48.125rem) {
+  .img-lira-logo {
+    position: relative;
+    width: 40rem;
+  }
+}
+@media (max-width: 30rem) {
+  .img-lira-logo {
+    position: relative;
+    transform: none;
+    width: 100%;
+    max-width: 50rem;
+  }
+}
+
+/*# sourceMappingURL=style.css.map */

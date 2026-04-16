@@ -1,0 +1,54 @@
+@use '../abstracts';
+@use "../abstracts/variables";
+// -----------------------------------------------------------------------------
+// This file contains very basic styles.
+// -----------------------------------------------------------------------------
+
+/**
+ * Set up a decent box model on the root element
+ */
+html {
+  box-sizing: border-box;
+}
+
+/**
+ * Make all elements from the DOM inherit from the parent box-sizing
+ * Since `*` has a specificity of 0, it does not override the `html` value
+ * making all elements inheriting from the root box-sizing value
+ * See: https://css-tricks.com/inheriting-box-sizing-probably-slightly-better-best-practice/
+ */
+*,
+*::before,
+*::after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+
+  @include variables.respond(big) {
+    font-size: 56.25%;
+  }
+  @include variables.respond(medium) {
+    font-size: 50%;
+  }
+}
+
+// p{
+//   @include variables.respond(small) {
+//     font-size: 2rem;
+//   }
+// }
+ 
+img {
+  width: 100%;
+max-width: 100%;
+display: block;
+}
+
+/**
+ * Basic styles for links
+ */
+

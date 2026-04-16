@@ -1,0 +1,36 @@
+@use "../abstracts/variables";
+@use "sass:color";
+
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the button component.
+// -----------------------------------------------------------------------------
+
+.botao {
+  border-radius: 5rem;
+  padding: 1rem 2.5rem;
+  cursor: pointer;
+  border: solid 2px #000;
+
+  border-right-width: 4px;
+  border-bottom-width: 4px;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 1.92rem;
+ 
+  @include variables.respond(tiny) {
+    font-size: 1.8rem;
+  }
+
+  &:hover {
+    border-width: 3px;
+  }
+
+  &--amarelo {
+    background-color: variables.$cor-amarela;
+    border-color: color.adjust(variables.$cor-amarela, $lightness: -35%);
+  }
+
+  &--centralizado{
+    align-self: center;
+  }
+}
